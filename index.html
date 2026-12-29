@@ -191,7 +191,7 @@ function close() {
   player.classList.remove('open');
   hero.classList.remove('on', 'reveal');
   player.inert = true; hero.inert = false;
-  $('label').textContent = started && yt.getCurrentTime() > 3 ? 'Продолжить со звуком' : 'Включить звук\nи начать сначала';
+  $('label').textContent = started && yt.getCurrentTime() > 3 ? 'Продолжить\nсо звуком' : 'Включить звук\nи начать сначала';
   playLoop();
   $('play').focus({ preventScroll: true });
 }
