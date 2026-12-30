@@ -238,3 +238,7 @@ section{padding:84px 0}.w{padding:0 18px}.nav .w{gap:12px}.cine{aspect-ratio:4/5
 .pin{align-items:flex-start;padding:62px 0 10px}.two p{font-size:clamp(13px,1.95svh,17px)}.sn{height:30svh}
 .pill{width:58px;height:58px;padding:0;border-radius:50%;gap:0;right:14px;bottom:14px}.pill #pillt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.pill .pl{margin-left:4px}.inscr .pill{opacity:0;pointer-events:none}}
 .art{align-items:flex-start}.case .t{min-height:0}@media(min-width:901px){.case:nth-child(n+3) .t{min-height:2.6em}}.cw header button{flex:none;padding:0 18px}.cw header{line-height:1.25}
+/* первый экран: вы в цеху справа, вывеска завода сверху, текст под ней слева */
+@media(orientation:landscape){.hero{align-items:flex-end}.copy{padding-bottom:clamp(20px,7svh,84px)}.bg video{object-position:100% 50%}.dim{opacity:.5}}
+@media(orientation:portrait){.bg video,.bg img{object-position:78% 50%}}
+@media(orientation:landscape) and (min-height:481px){.copy{max-width:58vw;padding-top:0;padding-bottom:5.5svh}h1{font-size:min(3.9vw,6.5svh)}.eyebrow{font-size:clamp(14px,min(1.35vw,2.2svh),24px)}.sub{font-size:clamp(15px,min(1.5vw,2.5svh),28px);margin-bottom:1.2em}.play{font-size:clamp(18px,min(2vw,3.2svh),36px)}}
