@@ -165,7 +165,7 @@ const fig=x=>`<figure><img src="${A+x[0]}.webp" alt="${x[1]}" loading="lazy">${x
 function kase(i){const c=D.cases[i];track('case_open',{case:i});$('cwt').textContent=c.t;
   $('cwb').innerHTML=`${c.reels||c.covers?"":`<div class="top"><img src="${A+c.img}.webp" alt=""></div>`}<div class="big">${c.n}</div><h2 id="cwh">${c.h}</h2>${c.reels||c.covers?`<div class="rs${c.covers?" cv":""}${c.covers?.length===1?" solo":""}" tabindex="0" role="group" aria-label="${c.t}">${(c.reels||c.covers).map(reel).join("")}</div>`:""}<ul class="fct">${c.k.map(x=>`<li><b>${x[0]}</b>${x[1]}</li>`).join('')}</ul><h3>${T.caseFrom}</h3><p>${c.b}</p><div class="st">${c.st.map(x=>`<h3>${x[0]}</h3><p>${x[1]}</p>${x[2]?`<div class="gr" style="--c:${x[3]||1}">${x[2].map(fig).join('')}</div>`:''}`).join('')}</div>${c.f?`<h3>${c.ft}</h3><ul class="pw">${c.f.map(x=>`<li>${x[0]}<b>${x[1]}</b>${x[2]?`<em>${x[2]}</em>`:''}</li>`).join('')}</ul>`:''}<h3>${T.caseLesson}</h3><p>${c.e}</p><div class="go4">${T.caseCta}<button class="b l" data-tour="${c.s}"><span class="pl"></span>${T.caseTour}</button><button class="b l" data-case="${(i+1)%D.cases.length}">${T.caseNext}</button></div>`;
   if(!CW.open){if(ready&&opened)yt.pauseVideo();CW.showModal();document.documentElement.style.overflow='hidden'}alive($('cwb'));$('cwb').scrollTop=0;$('cwb').focus({preventScroll:true})}
-CW.onclose=()=>{$('cwb').innerHTML='';document.documentElement.style.overflow=''};
+CW.onclose=()=>{if(CW.open)return;$('cwb').innerHTML='';document.documentElement.style.overflow=''};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-case]');if(b)kase(+b.dataset.case)});
 CW.addEventListener('click',e=>{if(e.target===CW||e.target.closest('[data-cwx]'))CW.close()});
 
@@ -176,13 +176,18 @@ const units=(n,c,q,z,F='#f3f1ed',K='#1d1e20')=>{const R=Math.ceil(n/c),W=200,H=1
     o+=`<g class="u" style="animation-delay:${(i/n*.95).toFixed(2)}s"><path d="${bx(0,0,1,1)}" fill="${F}"/><path d="${d}" fill="${K}" fill-opacity=".7"/>${z==='l'&&i%c<c-1?`<path d="M${f(X+w+1)} ${f(Y+h/2-.7)}h${f(g-2)}v1.4h-${f(g-2)}z" fill="#ef4a40"/>`:''}</g>`}
   return `<svg viewBox="0 0 ${f((w+g)*c-g)} ${f((h+g)*R-g)}" preserveAspectRatio="xMinYMin meet" aria-hidden="true">${n>100?`<path class="all" d="${L}" fill="${F}"/>`:o}</svg>`};
 const SH=[[21,7,16/9,'v'],[21,7,16/9,'l'],[37,13,9/16,'v'],[58,10,16/9,'c'],[7,4,4/5,'c'],[74,15,3/4,'p'],[22,11,9/16,'b'],[411,29,1.35],[6,6,3/4,'p'],[720,40,1],[21,7,16/9,'k']];
-// настоящие обложки серии: первые 21 стоят на канале, всего их 58
-const CG={0:[21,7,''],1:[21,7,'lk'],3:[58,10,''],10:[21,7,'ok']},wall=(n,c,k)=>`<div class="cg ${k}" style="--c:${c};--k:${(c*16/9/Math.ceil(n/c)).toFixed(2)}" aria-hidden="true">${Array.from({length:n},(_,i)=>`<i style="--x:${i%10};--y:${i/10|0};animation-delay:${(i/n*.8).toFixed(2)}s"></i>`).join('')}</div>`;
+const I0=new URL(A,location.href).href;
+// на каждом шаге — настоящие работы: [сколько, в ряд, пропорция, картинка, колонок и рядов в ней, вид]
+const CG={0:[21,7,16/9,'obl58',10,6,''],1:[21,7,16/9,'obl58',10,6,'lk'],3:[58,10,16/9,'obl58',10,6,''],4:[14,7,4/5,'kar',7,2,'duo'],5:[74,11,16/9,'str74',10,8,'sm'],6:[22,11,200/356,'bot22',11,2,''],8:[6,3,5/4,'st6',3,2,'st'],10:[21,7,16/9,'obl58',10,6,'ok']};
+const wall=(n,c,q,f,sc,sr,k)=>`<div class="cg ${k}" style="--c:${c};--q:${q.toFixed(3)};--k:${(c*q/Math.ceil(n/c)).toFixed(2)};--im:url(${I0}${f}.webp);--sc:${sc};--sr:${sr}" aria-hidden="true">${Array.from({length:n},(_,i)=>`<i style="--x:${i%sc};--y:${i/sc|0};animation-delay:${(i/n*.8).toFixed(2)}s"></i>`).join('')}</div>`;
+const SP={2:()=>`<div class="r37" aria-hidden="true"><video src="${I0.replace('img/','')}r37.mp4" poster="${I0}r37.webp" muted loop playsinline ${still?'':'autoplay'}></video></div>`,7:()=>`<img class="kt" src="${I0}kat411.webp" alt="Фотографии объектов из каталога">`,
+9:()=>`<div class="msg"><p class="me">Да, пришлите ещё варианты</p><p>Смотрите, по открытой базе Бангкока до 10 млн сейчас на продаже 2 спальни, 76 м², 9,5 млн ฿</p><p class="me">10–20 миллионов подойдёт</p><p>Тогда под 10–20 млн ฿ под аренду хорошо заходят такие варианты</p></div>`};
+const art9=i=>D.lang!=='ru'?units(...SH[i]):SP[i]?SP[i]():wall(...CG[i]);
 {const mk=all('#two mark'),SR=$('scr'),N=D.made.length,dc=x=>D.lang==='en'?String(x):String(x).replace('.',',');let st=-1,cn=0;
-const scene=i=>{st=i;clearInterval(cn);mk.forEach((m,k)=>m.className=k===i?'on':k<i?'was':'');const t=D.made[i];$('sn').innerHTML=`<div class="n"><span id="cn">${dc(t[0])}</span> <small>${t[1]}</small></div><p>${t[2]}</p>${CG[i]&&D.lang==='ru'?wall(...CG[i]):units(...SH[i])}`;$('pzn').textContent=T.of.replace('{a}',i+1).replace('{b}',N);if(still)return;
+const scene=i=>{st=i;clearInterval(cn);mk.forEach((m,k)=>m.className=k===i?'on':k<i?'was':'');const t=D.made[i];$('sn').innerHTML=`<div class="n"><span id="cn">${dc(t[0])}</span> <small>${t[1]}</small></div><p>${t[2]}</p>${art9(i)}`;$('pzn').textContent=T.of.replace('{a}',i+1).replace('{b}',N);if(still)return;
   const t0=performance.now(),e=$('cn'),fl=t[0]%1;e.textContent=fl?'0':1;cn=setInterval(()=>{const p=Math.min(1,(performance.now()-t0)/900),x=t[0]*p;e.textContent=dc(fl?Math.round(x*10)/10:Math.max(1,Math.round(x)));if(p>=1)clearInterval(cn)},40)};
 const f=()=>{const q=SR.getBoundingClientRect(),h=innerHeight;if(q.top>h||q.bottom<0)return;const p=Math.max(0,Math.min(1,-q.top/(q.height-h))),i=Math.min(N-1,Math.floor(p*N));$('pzb').style.width=p*100+'%';if(i!==st)scene(i)};
-scene(0);addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();
+if(D.lang==='ru')see(SR,()=>['obl58','r37','kar','str74','bot22','kat411','st6'].forEach(x=>new Image().src=I0+x+'.webp'),0);scene(0);addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();
 mk.forEach((m,i)=>{m.tabIndex=0;m.setAttribute('role','button');const g=()=>{const q=SR.getBoundingClientRect();scrollTo({top:scrollY+q.top+(q.height-innerHeight)*(i+.5)/N,behavior:sm})};m.onclick=g;m.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g()}}})}
 
 // ===== РУБИЛЬНИК =====
